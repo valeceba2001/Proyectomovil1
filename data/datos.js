@@ -1,11 +1,11 @@
 
 export const perfil = {
-  nombre: 'Valeria Naranjo',
+  nombre: 'Valeria Ceba Segura',
   titulo: 'Desarrolladora Móvil',
   descripcion:
     'Apasionada por crear apps modernas con React Native y Expo. Estudiante de desarrollo enfocada en móvil y web.',
   foto: 'https://i.pravatar.cc/300',
-  email: 'valeria@ejemplo.com',
+  email: 'valeria2001@gmail.com',
   habilidades: ['React Native', 'Expo', 'JavaScript'],
 };
 
