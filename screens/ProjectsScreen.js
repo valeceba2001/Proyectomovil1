@@ -8,24 +8,32 @@ import {
   StyleSheet,
 } from 'react-native';
 import { proyectos as datosProyectos } from '../data/datos';
+import { COLORS, PASTELES } from '../theme';
 
 export default function ProjectsScreen({ navigation }) {
-  // Guardamos los proyectos en el estado local (useState)
   const [proyectos] = useState(datosProyectos);
 
-  // Cómo se dibuja cada tarjeta de la lista
-  const renderTarjeta = ({ item }) => (
-    <TouchableOpacity
-      style={styles.tarjeta}
-      onPress={() => navigation.navigate('Detalles', { proyecto: item })}
-    >
-      <Image source={{ uri: item.imagen }} style={styles.imagen} />
-      <View style={styles.info}>
-        <Text style={styles.nombre}>{item.nombre}</Text>
-        <Text style={styles.descripcion}>{item.descripcionCorta}</Text>
-      </View>
-    </TouchableOpacity>
-  );
+  const renderTile = ({ item, index }) => {
+    const color = PASTELES[index % PASTELES.length];
+    return (
+      <TouchableOpacity
+        style={styles.tile}
+        onPress={() => navigation.navigate('Detalles', { proyecto: item })}
+      >
+        <View style={[styles.imgWrap, { backgroundColor: color.fondo }]}>
+          <Image source={{ uri: item.imagen }} style={styles.imagen} />
+        </View>
+        <Text style={styles.nombre} numberOfLines={1}>
+          {item.nombre}
+        </Text>
+        <View style={[styles.chip, { backgroundColor: color.fondo }]}>
+          <Text style={[styles.chipTexto, { color: color.texto }]}>
+            {item.tecnologias[0]}
+          </Text>
+        </View>
+      </TouchableOpacity>
+    );
+  };
 
   return (
     <FlatList
@@ -33,40 +41,49 @@ export default function ProjectsScreen({ navigation }) {
       contentContainerStyle={styles.contenido}
       data={proyectos}
       keyExtractor={(item) => item.id}
-      renderItem={renderTarjeta}
+      numColumns={2}
+      columnWrapperStyle={styles.fila}
+      renderItem={renderTile}
       ListHeaderComponent={<Text style={styles.titulo}>Mis Proyectos</Text>}
     />
   );
 }
 
 const styles = StyleSheet.create({
-  lista: { backgroundColor: '#f8fafc' },
-  contenido: { padding: 16 },
+  lista: { backgroundColor: COLORS.fondo },
+  contenido: { padding: 18 },
+  fila: { justifyContent: 'space-between' },
   titulo: {
     fontSize: 22,
     fontWeight: 'bold',
-    color: '#0f172a',
-    marginBottom: 16,
+    color: COLORS.textoTitulo,
+    marginBottom: 18,
   },
-  tarjeta: {
-    backgroundColor: '#ffffff',
-    borderRadius: 14,
-    marginBottom: 16,
+  tile: {
+    width: '48%',
+    backgroundColor: COLORS.blanco,
+    borderRadius: 18,
+    padding: 10,
+    marginBottom: 14,
+  },
+  imgWrap: {
+    height: 90,
+    borderRadius: 12,
     overflow: 'hidden',
-    // Sombra (Android + iOS)
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    marginBottom: 10,
   },
-  imagen: { width: '100%', height: 160 },
-  info: { padding: 14 },
+  imagen: { width: '100%', height: '100%' },
   nombre: {
-    fontSize: 18,
+    fontSize: 14,
     fontWeight: '600',
-    color: '#0f172a',
-    marginBottom: 4,
+    color: COLORS.textoTitulo,
+    marginBottom: 8,
   },
-  descripcion: { fontSize: 14, color: '#64748b' },
+  chip: {
+    alignSelf: 'flex-start',
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+  },
+  chipTexto: { fontSize: 11, fontWeight: '600' },
 });

@@ -1,8 +1,8 @@
 import React from 'react';
 import { ScrollView, View, Text, Image, StyleSheet } from 'react-native';
+import { COLORS, PASTELES } from '../theme';
 
 export default function DetailsScreen({ route }) {
-  // Recibimos el proyecto que se envió por navegación
   const { proyecto } = route.params;
 
   return (
@@ -14,44 +14,42 @@ export default function DetailsScreen({ route }) {
 
       <Text style={styles.subtitulo}>Tecnologías utilizadas</Text>
       <View style={styles.tags}>
-        {proyecto.tecnologias.map((tec, index) => (
-          <View key={index} style={styles.tag}>
-            <Text style={styles.tagTexto}>{tec}</Text>
-          </View>
-        ))}
+        {proyecto.tecnologias.map((tec, index) => {
+          const color = PASTELES[index % PASTELES.length];
+          return (
+            <View key={index} style={[styles.tag, { backgroundColor: color.fondo }]}>
+              <Text style={[styles.tagTexto, { color: color.texto }]}>{tec}</Text>
+            </View>
+          );
+        })}
       </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: { backgroundColor: '#f8fafc' },
+  scroll: { backgroundColor: COLORS.fondo },
   contenido: { padding: 20 },
-  imagen: { width: '100%', height: 200, borderRadius: 14, marginBottom: 16 },
+  imagen: { width: '100%', height: 200, borderRadius: 20, marginBottom: 18 },
   nombre: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#0f172a',
+    color: COLORS.textoTitulo,
     marginBottom: 10,
   },
   descripcion: {
     fontSize: 15,
-    color: '#475569',
+    color: COLORS.textoSuave,
     lineHeight: 23,
-    marginBottom: 20,
+    marginBottom: 22,
   },
   subtitulo: {
     fontSize: 17,
     fontWeight: '600',
-    color: '#0f172a',
-    marginBottom: 10,
+    color: COLORS.textoTitulo,
+    marginBottom: 12,
   },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  tag: {
-    backgroundColor: '#dbeafe',
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    borderRadius: 20,
-  },
-  tagTexto: { color: '#1d4ed8', fontSize: 13, fontWeight: '500' },
+  tag: { paddingVertical: 6, paddingHorizontal: 14, borderRadius: 16 },
+  tagTexto: { fontSize: 13, fontWeight: '600' },
 });

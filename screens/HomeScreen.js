@@ -6,72 +6,116 @@ import {
   TouchableOpacity,
   StyleSheet,
   ScrollView,
+  Linking,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { perfil } from '../data/datos';
+import { COLORS, PASTELES } from '../theme';
 
 export default function HomeScreen({ navigation }) {
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.container}>
-      {/* Foto de perfil */}
-      <Image source={{ uri: perfil.foto }} style={styles.foto} />
+      {/* Encabezado con saludo y avatar */}
+      <View style={styles.hero}>
+        <View style={styles.heroTexto}>
+          <Text style={styles.saludo}>Hola, soy</Text>
+          <Text style={styles.nombre}>{perfil.nombre}</Text>
+          <View style={styles.pill}>
+            <Text style={styles.pillTexto}>{perfil.titulo}</Text>
+          </View>
+        </View>
+        <Image source={{ uri: perfil.foto }} style={styles.foto} />
+      </View>
 
-      {/* Nombre y título */}
-      <Text style={styles.nombre}>{perfil.nombre}</Text>
-      <Text style={styles.titulo}>{perfil.titulo}</Text>
+      {/* Sobre mí */}
+      <View style={styles.card}>
+        <Text style={styles.descripcion}>{perfil.descripcion}</Text>
+      </View>
 
-      {/* Descripción */}
-      <Text style={styles.descripcion}>{perfil.descripcion}</Text>
-
-      {/* Menú de navegación */}
+      {/* Menú de accesos */}
+      <Text style={styles.seccion}>Explora</Text>
       <View style={styles.menu}>
         <TouchableOpacity
-          style={styles.boton}
+          style={[styles.tile, { backgroundColor: PASTELES[0].fondo }]}
           onPress={() => navigation.navigate('Proyectos')}
         >
-          <Text style={styles.botonTexto}>Ver mis proyectos</Text>
+          <Ionicons name="briefcase" size={26} color={PASTELES[0].texto} />
+          <Text style={[styles.tileTexto, { color: PASTELES[0].texto }]}>
+            Proyectos
+          </Text>
         </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[styles.tile, { backgroundColor: PASTELES[1].fondo }]}
+          onPress={() => Linking.openURL('mailto:' + perfil.email)}
+        >
+          <Ionicons name="mail" size={26} color={PASTELES[1].texto} />
+          <Text style={[styles.tileTexto, { color: PASTELES[1].texto }]}>
+            Contacto
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Habilidades */}
+      <Text style={styles.seccion}>Habilidades</Text>
+      <View style={styles.chips}>
+        {perfil.habilidades.map((h, i) => {
+          const color = PASTELES[i % PASTELES.length];
+          return (
+            <View key={i} style={[styles.skillChip, { backgroundColor: color.fondo }]}>
+              <Text style={[styles.skillTexto, { color: color.texto }]}>{h}</Text>
+            </View>
+          );
+        })}
       </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: { backgroundColor: '#f8fafc' },
-  container: { alignItems: 'center', padding: 24 },
-  foto: {
-    width: 140,
-    height: 140,
-    borderRadius: 70,
-    marginTop: 20,
-    marginBottom: 16,
-    borderWidth: 3,
-    borderColor: '#2563eb',
-  },
+  scroll: { backgroundColor: COLORS.fondo },
+  container: { padding: 20, paddingTop: 28 },
+  hero: { flexDirection: 'row', alignItems: 'center', marginBottom: 18 },
+  heroTexto: { flex: 1 },
+  saludo: { fontSize: 13, color: COLORS.textoSuave },
   nombre: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: 'bold',
-    color: '#0f172a',
-    textAlign: 'center',
+    color: COLORS.textoTitulo,
+    marginTop: 2,
   },
-  titulo: {
-    fontSize: 16,
-    color: '#2563eb',
-    marginTop: 4,
-    textAlign: 'center',
+  pill: {
+    alignSelf: 'flex-start',
+    backgroundColor: COLORS.rosaClaro,
+    paddingVertical: 4,
+    paddingHorizontal: 12,
+    borderRadius: 16,
+    marginTop: 8,
   },
-  descripcion: {
+  pillTexto: { color: COLORS.acentoTexto, fontSize: 12, fontWeight: '600' },
+  foto: { width: 66, height: 66, borderRadius: 20, marginLeft: 12 },
+  card: {
+    backgroundColor: COLORS.blanco,
+    borderRadius: 18,
+    padding: 16,
+    marginBottom: 20,
+  },
+  descripcion: { fontSize: 14, color: COLORS.textoSuave, lineHeight: 21 },
+  seccion: {
     fontSize: 15,
-    color: '#475569',
-    textAlign: 'center',
-    marginTop: 12,
-    lineHeight: 22,
+    fontWeight: '600',
+    color: COLORS.textoTitulo,
+    marginBottom: 12,
   },
-  menu: { marginTop: 24, width: '100%' },
-  boton: {
-    backgroundColor: '#2563eb',
-    paddingVertical: 14,
-    borderRadius: 12,
+  menu: { flexDirection: 'row', gap: 14, marginBottom: 22 },
+  tile: {
+    flex: 1,
+    borderRadius: 18,
+    paddingVertical: 20,
     alignItems: 'center',
   },
-  botonTexto: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  tileTexto: { fontSize: 13, fontWeight: '600', marginTop: 8 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  skillChip: { paddingVertical: 6, paddingHorizontal: 14, borderRadius: 16 },
+  skillTexto: { fontSize: 12, fontWeight: '600' },
 });
