@@ -24,7 +24,7 @@ export default function HomeScreen({ navigation }) {
             <Text style={styles.pillTexto}>{perfil.titulo}</Text>
           </View>
         </View>
-        <Image source={{ uri: perfil.foto }} style={styles.foto} />
+        <Image source={perfil.foto} style={styles.foto} />
       </View>
 
       {/* Sobre mí */}

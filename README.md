@@ -50,6 +50,13 @@ PROYECTO_MOVIL/
 ```
 4. Escanear el código QR con la app **Expo Go** (Android / iOS).
 ## Estrategia de ramas (Git)
+
+## Capturas
+![captura1](assets/captura1.jpg)
+![captura2](assets/captura2.jpg)
+![captura3](assets/captura3.jpg)
+![captura4](assets/captura4.jpg)
+
  
 El desarrollo se realizó de forma incremental, una rama por funcionalidad,
 con commits descriptivos a lo largo del proceso:
